@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kunde Details</title>
+</head>
+<body>
+    <h1>Kundendetails</h1>
+    
+    <div class="kunde-details">
+        <h2>{{ kunde.vorname }} {{ kunde.nachname }}</h2>
+        
+        <p><strong>Email:</strong> {{ kunde.email }}</p>
+        {% if kunde.telefon %}
+        <p><strong>Telefon:</strong> {{ kunde.telefon }}</p>
+        {% endif %}
+        
+        {% if kunde.adresse %}
+        <p><strong>Adresse:</strong><br>{{ kunde.adresse|linebreaks }}</p>
+        {% endif %}
+        
+        <p><strong>Erstellt am:</strong> {{ kunde.erstellt_am|date:"d.m.Y H:i" }}</p>
+        <p><strong>Aktualisiert am:</strong> {{ kunde.aktualisiert_am|date:"d.m.Y H:i" }}</p>
+    </div>
+    
+    <a href="{% url 'kunden_app:kunden_liste' %}">Zurück zur Kundenliste</a>
+</body>
+</html>

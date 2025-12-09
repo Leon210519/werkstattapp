@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuer Auftrag</title>
+</head>
+<body>
+    <h1>Neuen Auftrag anlegen</h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div>
+            <label for="fahrzeug">Fahrzeug:</label>
+            <select name="fahrzeug" id="fahrzeug" required>
+                <option value="">Bitte wählen...</option>
+                {% for fahrzeug in fahrzeuge %}
+                <option value="{{ fahrzeug.id }}">
+                    {{ fahrzeug.kennzeichen }} - {{ fahrzeug.marke }} {{ fahrzeug.modell }} 
+                    ({{ fahrzeug.kunde.vorname }} {{ fahrzeug.kunde.nachname }})
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div>
+            <label for="auftragsnummer">Auftragsnummer:</label>
+            <input type="text" name="auftragsnummer" id="auftragsnummer" required>
+        </div>
+        
+        <div>
+            <label for="beschreibung">Beschreibung:</label>
+            <textarea name="beschreibung" id="beschreibung" rows="5" required></textarea>
+        </div>
+        
+        <div>
+            <label for="kilometerstand">Kilometerstand:</label>
+            <input type="number" name="kilometerstand" id="kilometerstand">
+        </div>
+        
+        <div>
+            <label for="kosten">Kosten (€):</label>
+            <input type="number" name="kosten" id="kosten" step="0.01">
+        </div>
+        
+        <button type="submit">Auftrag erstellen</button>
+    </form>
+    
+    <a href="{% url 'auftrags_app:auftrags_liste' %}">Zurück zur Auftragsliste</a>
+</body>
+</html>
